@@ -1,0 +1,466 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Our Story</title>
+<meta name="description" content="A private four-chapter photo love story with a shared notes wall for two.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&display=swap">
+<style>
+  /* Layout: full-width cover, four alternating photo-and-text chapters, a shared notes wall, closing panel. Luxe editorial. */
+  :root {
+    --wine: #230812;
+    --wine-2: #3a0f1f;
+    --rose: #e8c6c0;
+    --gold: #d6a95f;
+    --gold-soft: #f0d9a7;
+    --cream: #f6ebdd;
+    --ink: #f3e8da;
+    --muted: #bd9298;
+    --line: rgba(214,169,95,.26);
+    --panel: #2c0c18;
+    --ok: #86c79a;
+    --display: "Cormorant Garamond", "Hoefler Text", Georgia, serif;
+    --body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+    color-scheme: dark;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: var(--body);
+    color: var(--ink);
+    background:
+      radial-gradient(130% 70% at 50% 0%, #4d1528 0%, var(--wine-2) 40%, var(--wine) 100%) fixed;
+    overflow-x: hidden;
+    line-height: 1.6;
+    min-height: 100vh;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+
+  .wrap {
+    padding-left: max(20px, env(safe-area-inset-left, 0px));
+    padding-right: max(20px, env(safe-area-inset-right, 0px));
+  }
+
+  /* ---------- editable text ---------- */
+  [contenteditable] { outline: none; border-radius: 3px; transition: box-shadow .2s, background .2s; cursor: text; }
+  [contenteditable]:hover { box-shadow: inset 0 0 0 1px var(--line); }
+  [contenteditable]:focus { box-shadow: inset 0 0 0 1px var(--gold); background: rgba(214,169,95,.06); }
+  [contenteditable]:empty::before { content: attr(data-ph); color: var(--muted); opacity: .55; }
+
+  /* ---------- cover ---------- */
+  .cover {
+    position: relative;
+    min-height: 100svh;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    text-align: center; gap: 1.4rem;
+    padding-block: clamp(3rem, 10vh, 6rem);
+    overflow: hidden;
+  }
+  .cover .photo { position: absolute; inset: 0; background: #1a060e center/cover no-repeat; opacity: .34; }
+  .cover .photo img { width: 100%; height: 100%; object-fit: cover; opacity: .5; }
+  .cover::after {
+    content: ""; position: absolute; inset: 0;
+    background: linear-gradient(180deg, rgba(35,8,18,.5), rgba(35,8,18,.35) 40%, var(--wine) 100%);
+  }
+  .cover > * { position: relative; z-index: 2; }
+
+  .eyebrow {
+    font-size: .72rem; letter-spacing: .42em; text-transform: uppercase;
+    color: var(--gold); font-weight: 500; margin: 0;
+    display: flex; align-items: center; gap: .9em; justify-content: center;
+  }
+  .eyebrow::before, .eyebrow::after { content: ""; width: clamp(16px,6vw,42px); height: 1px; background: var(--gold); opacity: .7; }
+
+  .cover h1 {
+    font-family: var(--display); font-weight: 600;
+    font-size: clamp(3rem, 13vw, 7rem); line-height: .98; margin: 0; text-wrap: balance;
+    background: linear-gradient(180deg, var(--cream), var(--gold-soft));
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .cover .names { font-family: var(--display); font-style: italic; font-size: clamp(1.3rem, 5vw, 2.2rem); color: var(--rose); margin: 0; }
+  .cover .names .amp { color: var(--gold); font-style: normal; margin: 0 .25em; }
+  .scrollcue { margin-top: 1rem; color: var(--muted); font-size: .78rem; letter-spacing: .3em; text-transform: uppercase; }
+  .scrollcue span { display: block; font-size: 1.4rem; margin-top: .4rem; animation: bob 2s ease-in-out infinite; }
+  @keyframes bob { 0%,100%{ transform: translateY(0); } 50%{ transform: translateY(6px); } }
+
+  /* ---------- chapters ---------- */
+  .chapter {
+    max-width: 1080px; margin: 0 auto;
+    padding-block: clamp(3.5rem, 10vh, 7rem);
+    display: grid; grid-template-columns: 1fr 1fr; gap: clamp(1.5rem, 5vw, 4rem);
+    align-items: center; border-top: 1px solid var(--line);
+  }
+  .chapter.flip .media { order: 2; }
+  @media (max-width: 760px) {
+    .chapter { grid-template-columns: 1fr; gap: 1.8rem; }
+    .chapter.flip .media { order: 0; }
+  }
+
+  .numeral { font-family: var(--display); font-size: clamp(2.2rem, 6vw, 3.2rem); color: var(--gold); line-height: 1; margin: 0 0 .3rem; font-weight: 500; }
+  .kicker { font-size: .7rem; letter-spacing: .34em; text-transform: uppercase; color: var(--rose); margin: 0 0 1rem; }
+  .chapter h2 { font-family: var(--display); font-weight: 600; font-size: clamp(2rem, 6vw, 3.1rem); line-height: 1.04; margin: 0 0 1.1rem; text-wrap: balance; color: var(--cream); }
+  .chapter p.cap { color: var(--ink); opacity: .92; font-size: clamp(1rem, 2.6vw, 1.12rem); max-width: 42ch; margin: 0; }
+  .chapter p.cap + p.cap { margin-top: .9rem; }
+
+  /* ---------- photo slots ---------- */
+  .media { min-width: 0; display: grid; gap: .8rem; }
+  .media.two { grid-template-columns: 1fr 1fr; }
+  .media .span2 { grid-column: 1 / -1; }
+
+  .slot { position: relative; margin: 0; aspect-ratio: 4 / 5; border-radius: 4px; overflow: hidden; background: var(--panel); box-shadow: 0 18px 50px -20px rgba(0,0,0,.7); }
+  .slot.wide { aspect-ratio: 3 / 2; }
+  .slot img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .6s ease; }
+  .slot:hover img { transform: scale(1.03); }
+  .slot::before { content: ""; position: absolute; inset: 6px; border: 1px solid rgba(246,235,221,.18); border-radius: 2px; z-index: 3; pointer-events: none; }
+  .slot.empty img { display: none; }
+  .slot.empty::after {
+    content: "add  " attr(data-file);
+    position: absolute; inset: 0; z-index: 2; display: flex; align-items: center; justify-content: center;
+    text-align: center; padding: 1rem; font-size: .74rem; letter-spacing: .14em; text-transform: uppercase; color: var(--muted);
+    background: repeating-linear-gradient(45deg, rgba(214,169,95,.05) 0 10px, transparent 10px 20px), var(--panel);
+  }
+
+  /* ---------- love notes ---------- */
+  .notes { max-width: 680px; margin: 0 auto; padding-block: clamp(3.5rem, 10vh, 7rem); border-top: 1px solid var(--line); }
+  .notes .head { text-align: center; margin-bottom: 2rem; }
+  .notes h2 { font-family: var(--display); font-weight: 600; font-size: clamp(2rem, 7vw, 3rem); margin: .4rem 0 0; color: var(--cream); }
+  .notes .sync { font-size: .66rem; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin-top: .8rem; display: inline-flex; align-items: center; gap: .5em; }
+  .notes .sync .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--muted); }
+  .notes .sync.live .dot { background: var(--ok); box-shadow: 0 0 0 3px rgba(134,199,154,.2); }
+  .notes .sync.live { color: var(--ok); }
+  .notes .sync.warn .dot { background: var(--gold); }
+
+  .composer { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 1rem 1rem 1.1rem; box-shadow: 0 18px 50px -24px rgba(0,0,0,.7); }
+  .who { display: flex; gap: .5rem; margin-bottom: .8rem; }
+  .who button { flex: 1; cursor: pointer; font-family: var(--body); font-size: .82rem; font-weight: 600; letter-spacing: .04em; padding: .55em 1em; border-radius: 999px; border: 1px solid var(--line); background: transparent; color: var(--muted); transition: all .2s; }
+  .who button[aria-pressed="true"] { background: linear-gradient(180deg, var(--gold-soft), var(--gold)); color: #3a1208; border-color: transparent; }
+  .composer textarea { width: 100%; resize: vertical; min-height: 84px; font-family: var(--body); font-size: 1rem; line-height: 1.5; color: var(--ink); background: rgba(0,0,0,.18); border: 1px solid var(--line); border-radius: 6px; padding: .7rem .8rem; }
+  .composer textarea::placeholder { color: var(--muted); opacity: .6; }
+  .composer textarea:focus { outline: none; border-color: var(--gold); }
+  .composer .row { display: flex; justify-content: flex-end; align-items: center; gap: .9rem; margin-top: .7rem; }
+  .composer .hint { font-size: .72rem; color: var(--muted); margin-right: auto; }
+  .composer .post { cursor: pointer; font-family: var(--body); font-weight: 600; font-size: .9rem; padding: .6em 1.6em; border-radius: 999px; border: none; background: linear-gradient(180deg, var(--gold-soft), var(--gold)); color: #3a1208; box-shadow: 0 8px 22px -8px rgba(214,169,95,.5); transition: transform .18s, box-shadow .25s; }
+  .composer .post:hover { transform: translateY(-1px); }
+  .composer .post:disabled { opacity: .45; cursor: default; transform: none; box-shadow: none; }
+
+  .thread { list-style: none; margin: 1.6rem 0 0; padding: 0; display: flex; flex-direction: column; gap: .9rem; }
+  .thread .empty { text-align: center; color: var(--muted); font-style: italic; font-family: var(--display); font-size: 1.2rem; padding: 1.2rem; }
+  .note { position: relative; background: rgba(246,235,221,.04); border: 1px solid var(--line); border-radius: 10px; padding: .85rem 1rem .9rem; max-width: 82%; animation: pop .25s ease; }
+  @keyframes pop { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+  .note.a { align-self: flex-start; border-bottom-left-radius: 3px; }
+  .note.b { align-self: flex-end; border-bottom-right-radius: 3px; background: rgba(214,169,95,.08); }
+  .note .meta { display: flex; align-items: baseline; gap: .6em; margin-bottom: .25rem; }
+  .note .author { font-size: .72rem; letter-spacing: .12em; text-transform: uppercase; color: var(--gold); font-weight: 600; }
+  .note .time { font-size: .68rem; color: var(--muted); }
+  .note .msg { margin: 0; color: var(--ink); white-space: pre-wrap; word-wrap: break-word; overflow-wrap: anywhere; line-height: 1.5; }
+  .note .del { position: absolute; top: .4rem; right: .5rem; background: none; border: none; color: var(--muted); cursor: pointer; font-size: 1rem; line-height: 1; opacity: 0; transition: opacity .2s; padding: .2rem; }
+  .note:hover .del, .note:focus-within .del { opacity: .7; }
+  .note .del:hover { color: var(--rose); opacity: 1; }
+
+  /* ---------- closing ---------- */
+  .closing { text-align: center; max-width: 640px; margin: 0 auto; padding-block: clamp(4rem, 12vh, 8rem); border-top: 1px solid var(--line); display: flex; flex-direction: column; align-items: center; gap: 1.2rem; }
+  .closing h2 { font-family: var(--display); font-weight: 600; font-size: clamp(2.4rem, 9vw, 4.5rem); margin: 0; line-height: 1; background: linear-gradient(180deg, var(--cream), var(--gold-soft)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .closing p { font-family: var(--display); font-style: italic; font-size: clamp(1.2rem, 4vw, 1.7rem); color: var(--rose); margin: 0; max-width: 32ch; }
+  .heart { color: var(--gold); font-size: 1.6rem; }
+  .foot { font-size: .68rem; letter-spacing: .32em; text-transform: uppercase; color: var(--muted); padding-bottom: 2rem; text-align: center; }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .scrollcue span, .slot img, .note { animation: none; transition: none; }
+  }
+</style>
+</head>
+<body>
+
+<header class="cover">
+  <div class="photo"><img id="cover-img" src="img/cover.jpg" alt="" onerror="this.parentNode.style.display='none'"></div>
+  <p class="eyebrow">A love story</p>
+  <h1 contenteditable="true" data-ph="Our Story" data-key="title">Our Story</h1>
+  <p class="names">
+    <span contenteditable="true" data-ph="Her" data-key="name-a">Her</span>
+    <span class="amp">&amp;</span>
+    <span contenteditable="true" data-ph="Me" data-key="name-b">Me</span>
+  </p>
+  <div class="scrollcue">scroll<span>&#8595;</span></div>
+</header>
+
+<main class="wrap">
+
+  <!-- Chapter I -->
+  <section class="chapter">
+    <div class="text">
+      <p class="numeral">I</p>
+      <p class="kicker">By chance</p>
+      <h2 contenteditable="true" data-ph="How we met" data-key="h1">Quite by accident</h2>
+      <p class="cap" contenteditable="true" data-ph="Write how you two first crossed paths…" data-key="c1a">We weren't supposed to meet that day. A wrong turn, a crowded room, the right kind of luck — and suddenly there you were.</p>
+      <p class="cap" contenteditable="true" data-ph="Add a second line (optional)…" data-key="c1b">I didn't know it yet, but everything started right there.</p>
+    </div>
+    <div class="media two">
+      <figure class="slot" data-file="img/ch1-1.jpg"><img src="img/ch1-1.jpg" alt="" onerror="this.closest('.slot').classList.add('empty')"></figure>
+      <figure class="slot" data-file="img/ch1-2.jpg"><img src="img/ch1-2.jpg" alt="" onerror="this.closest('.slot').classList.add('empty')"></figure>
+    </div>
+  </section>
+
+  <!-- Chapter II -->
+  <section class="chapter flip">
+    <div class="text">
+      <p class="numeral">II</p>
+      <p class="kicker">Getting to know you</p>
+      <h2 contenteditable="true" data-ph="Chapter title" data-key="h2">The in-between</h2>
+      <p class="cap" contenteditable="true" data-ph="The messages, the nights out, the slow start…" data-key="c2a">Then came the texts that went too late, the friends, the nights out, the laughing until it hurt. We were figuring each other out, one evening at a time.</p>
+    </div>
+    <div class="media two">
+      <figure class="slot span2 wide" data-file="img/ch2-1.jpg"><img src="img/ch2-1.jpg" alt="" onerror="this.closest('.slot').classList.add('empty')"></figure>
+      <figure class="slot" data-file="img/ch2-2.jpg"><img src="img/ch2-2.jpg" alt="" onerror="this.closest('.slot').classList.add('empty')"></figure>
+      <figure class="slot" data-file="img/ch2-3.jpg"><img src="img/ch2-3.jpg" alt="" onerror="this.closest('.slot').classList.add('empty')"></figure>
+    </div>
+  </section>
+
+  <!-- Chapter III -->
+  <section class="chapter">
+    <div class="text">
+      <p class="numeral">III</p>
+      <p class="kicker">Closer</p>
+      <h2 contenteditable="true" data-ph="Chapter title" data-key="h3">Inseparable</h2>
+      <p class="cap" contenteditable="true" data-ph="When you two became each other's person…" data-key="c3a">Somewhere along the way the distance disappeared. Your hand in mine stopped being new. You became the first person I wanted to tell everything to.</p>
+    </div>
+    <div class="media two">
+      <figure class="slot" data-file="img/ch3-1.jpg"><img src="img/ch3-1.jpg" alt="" onerror="this.closest('.slot').classList.add('empty')"></figure>
+      <figure class="slot" data-file="img/ch3-2.jpg"><img src="img/ch3-2.jpg" alt="" onerror="this.closest('.slot').classList.add('empty')"></figure>
+    </div>
+  </section>
+
+  <!-- Chapter IV -->
+  <section class="chapter flip">
+    <div class="text">
+      <p class="numeral">IV</p>
+      <p class="kicker">Home</p>
+      <h2 contenteditable="true" data-ph="Chapter title" data-key="h4">One room, one bed, one life</h2>
+      <p class="cap" contenteditable="true" data-ph="Living together, sharing a life…" data-key="c4a">Now it's a small room with everything that matters in it. One bed, two toothbrushes, the warmth of you beside me every night.</p>
+      <p class="cap" contenteditable="true" data-ph="A tender closing line (optional)…" data-key="c4b">Falling asleep together and waking up to you — it's the best part of every day.</p>
+    </div>
+    <div class="media two">
+      <figure class="slot span2 wide" data-file="img/ch4-1.jpg"><img src="img/ch4-1.jpg" alt="" onerror="this.closest('.slot').classList.add('empty')"></figure>
+      <figure class="slot span2" data-file="img/ch4-2.jpg" style="aspect-ratio:16/9"><img src="img/ch4-2.jpg" alt="" onerror="this.closest('.slot').classList.add('empty')"></figure>
+    </div>
+  </section>
+
+  <!-- Love notes -->
+  <section class="notes" id="notes">
+    <div class="head">
+      <p class="eyebrow">Just between us</p>
+      <h2>Notes to each other</h2>
+      <p class="sync" id="sync"><span class="dot"></span><span id="syncText">Saved on this device</span></p>
+    </div>
+
+    <div class="composer">
+      <div class="who" id="who" role="group" aria-label="Who is writing">
+        <button type="button" data-side="a" aria-pressed="true">From her</button>
+        <button type="button" data-side="b" aria-pressed="false">From me</button>
+      </div>
+      <textarea id="msg" placeholder="Leave a little something…" maxlength="1000"></textarea>
+      <div class="row">
+        <span class="hint">Ctrl/⌘ + Enter to post</span>
+        <button type="button" class="post" id="post" disabled>Post note</button>
+      </div>
+    </div>
+
+    <ul class="thread" id="thread"></ul>
+  </section>
+
+  <!-- Closing -->
+  <section class="closing">
+    <p class="eyebrow">And still going</p>
+    <h2 contenteditable="true" data-ph="Closing title" data-key="end-h">To be continued…</h2>
+    <p contenteditable="true" data-ph="Your final words to her…" data-key="end-p">Every chapter so far has been my favorite. I can't wait for all the ones we haven't written yet.</p>
+    <div class="heart">&#10084;</div>
+  </section>
+
+  <p class="foot">Made with love · just for us</p>
+</main>
+
+<!-- Supabase client + your project keys -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.58.0/dist/umd/supabase.js"></script>
+<script src="config.js"></script>
+
+<script>
+/* ---- editable captions & names: remembered on this device ---- */
+(function () {
+  "use strict";
+  var fields = document.querySelectorAll("[contenteditable][data-key]");
+  fields.forEach(function (el) {
+    var key = "story." + el.getAttribute("data-key");
+    try { var saved = localStorage.getItem(key); if (saved !== null) el.textContent = saved; } catch (e) {}
+    el.addEventListener("blur", function () {
+      try { localStorage.setItem(key, el.textContent.trim()); } catch (e) {}
+    });
+    el.addEventListener("keydown", function (e) {
+      var oneLine = el.tagName === "H1" || el.tagName === "H2" || el.parentNode.classList.contains("names");
+      if (e.key === "Enter" && oneLine) { e.preventDefault(); el.blur(); }
+    });
+  });
+  window.__storyNameFor = function (side) {
+    var el = document.querySelector('[data-key="name-' + side + '"]');
+    var n = el && el.textContent.trim();
+    return n || (side === "a" ? "Her" : "Me");
+  };
+})();
+</script>
+
+<script>
+/* ---- shared love-notes wall ----
+   Two backends, chosen automatically:
+     • "shared" — a Supabase table both people read & write, live (when config.js holds real keys)
+     • "local"  — this device's storage (keys not set, or offline)
+   The UI is identical; only where the notes live changes. */
+(function () {
+  "use strict";
+
+  var LKEY = "story.notes";
+  var side = "a";
+  var mode = "local";
+  var sb = null;          // supabase client
+  var TABLE = "notes";
+
+  var whoBox = document.getElementById("who");
+  var msg = document.getElementById("msg");
+  var postBtn = document.getElementById("post");
+  var thread = document.getElementById("thread");
+  var sync = document.getElementById("sync");
+  var syncText = document.getElementById("syncText");
+
+  function setStatus(kind) {
+    sync.className = "sync" + (kind === "shared" ? " live" : (kind === "warn" ? " warn" : ""));
+    syncText.textContent = {
+      local: "Saved on this device",
+      connecting: "Connecting to shared notes…",
+      shared: "Live — you'll both see these",
+      warn: "Offline — showing your device's copy"
+    }[kind] || "";
+  }
+
+  function loadLocal() { try { return JSON.parse(localStorage.getItem(LKEY)) || []; } catch (e) { return []; } }
+  function saveLocal(arr) { try { localStorage.setItem(LKEY, JSON.stringify(arr)); } catch (e) {} }
+
+  function fmtTime(ts) {
+    var d = new Date(ts), now = new Date();
+    var sameDay = d.toDateString() === now.toDateString();
+    var opts = sameDay ? { hour: "numeric", minute: "2-digit" } : { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" };
+    try { return d.toLocaleString(undefined, opts); } catch (e) { return d.toLocaleString(); }
+  }
+
+  function render(list) {
+    thread.innerHTML = "";
+    if (!list.length) {
+      var li = document.createElement("li");
+      li.className = "empty";
+      li.textContent = "No notes yet — be the first to say something.";
+      thread.appendChild(li);
+      return;
+    }
+    list.forEach(function (n) {
+      var li = document.createElement("li");
+      li.className = "note " + (n.side === "b" ? "b" : "a");
+      var meta = document.createElement("div"); meta.className = "meta";
+      var author = document.createElement("span"); author.className = "author";
+      author.textContent = window.__storyNameFor ? window.__storyNameFor(n.side) : (n.side === "b" ? "Me" : "Her");
+      var time = document.createElement("span"); time.className = "time";
+      time.textContent = n.ts ? fmtTime(n.ts) : "";
+      meta.appendChild(author); meta.appendChild(time);
+      var p = document.createElement("p"); p.className = "msg"; p.textContent = n.text || "";
+      var del = document.createElement("button"); del.className = "del"; del.type = "button";
+      del.setAttribute("aria-label", "Delete note"); del.textContent = "\u00d7";
+      del.addEventListener("click", function () { removeNote(n.id); });
+      li.appendChild(meta); li.appendChild(p); li.appendChild(del);
+      thread.appendChild(li);
+    });
+  }
+
+  function newId() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 7); }
+
+  /* ---------- Supabase backend ---------- */
+  async function fetchShared() {
+    var res = await sb.from(TABLE).select("id, side, body, created_at").order("created_at", { ascending: true });
+    if (res.error) throw res.error;
+    return (res.data || []).map(function (r) {
+      return { id: r.id, side: r.side, text: r.body, ts: r.created_at ? Date.parse(r.created_at) : null };
+    });
+  }
+  async function refreshShared() {
+    try { render(await fetchShared()); }
+    catch (e) { setStatus("warn"); }
+  }
+
+  function addNote(note) {
+    if (mode === "shared" && sb) {
+      sb.from(TABLE).insert({ side: note.side, body: note.text }).then(function (res) {
+        if (res.error) { setStatus("warn"); }
+        else { refreshShared(); }
+      });
+    } else {
+      var arr = loadLocal(); arr.push(note); saveLocal(arr); render(arr);
+    }
+  }
+  function removeNote(id) {
+    if (mode === "shared" && sb) {
+      sb.from(TABLE).delete().eq("id", id).then(function (res) {
+        if (!res.error) refreshShared();
+      });
+    } else {
+      var arr = loadLocal().filter(function (x) { return x.id !== id; });
+      saveLocal(arr); render(arr);
+    }
+  }
+
+  /* ---------- composer wiring ---------- */
+  whoBox.addEventListener("click", function (e) {
+    var b = e.target.closest("button[data-side]");
+    if (!b) return;
+    side = b.getAttribute("data-side");
+    whoBox.querySelectorAll("button").forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+  });
+  msg.addEventListener("input", function () { postBtn.disabled = msg.value.trim().length === 0; });
+  msg.addEventListener("keydown", function (e) {
+    if ((e.ctrlKey || e.metaKey) && e.key === "Enter" && msg.value.trim()) postBtn.click();
+  });
+  postBtn.addEventListener("click", function () {
+    var text = msg.value.trim();
+    if (!text) return;
+    addNote({ id: newId(), side: side, text: text, ts: Date.now() });
+    msg.value = ""; postBtn.disabled = true;
+  });
+
+  /* ---------- start local, then connect to Supabase if configured ---------- */
+  render(loadLocal());
+  setStatus("local");
+
+  var url = window.SUPABASE_URL, key = window.SUPABASE_ANON_KEY;
+  var configured = url && key && url.indexOf("YOUR-") === -1 && key.indexOf("YOUR-") === -1;
+
+  if (configured && window.supabase && window.supabase.createClient) {
+    setStatus("connecting");
+    try {
+      sb = window.supabase.createClient(url, key);
+      mode = "shared";
+      refreshShared().then(function () { setStatus("shared"); });
+      // live updates: refetch on any change to the notes table
+      sb.channel("notes-stream")
+        .on("postgres_changes", { event: "*", schema: "public", table: TABLE }, function () { refreshShared(); })
+        .subscribe(function (s) {
+          if (s === "SUBSCRIBED") setStatus("shared");
+          else if (s === "CHANNEL_ERROR" || s === "TIMED_OUT") setStatus("warn");
+        });
+    } catch (e) {
+      mode = "local"; setStatus("local");
+    }
+  }
+})();
+</script>
+</body>
+</html>

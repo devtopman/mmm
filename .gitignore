@@ -1,0 +1,12 @@
+# OS / editor noise
+.DS_Store
+Thumbs.db
+*.log
+.vscode/
+.idea/
+
+# Node (only if you later add tooling)
+node_modules/
+
+# Do NOT ignore config.js — the Supabase anon key is a public key and
+# is meant to ship with the site. Keep the service_role key out of the repo.
