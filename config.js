@@ -9,5 +9,5 @@
    Supabase (see README.md). NEVER put the secret key (sb_secret_...)
    or the Postgres database password in this file.
 ------------------------------------------------------------------- */
-window.SUPABASE_URL = "https://mhmjcmcslabzwrwmfapl.supabase.co";
-window.SUPABASE_ANON_KEY = "sb_publishable_hhmAgrNUotk-kYanjmQr0w_zQDHwcS5";
+window.SUPABASE_URL = "https://kqmqjhhdrsbutuojnoeb.supabase.co";
+window.SUPABASE_ANON_KEY = "sb_publishable_oZ0Bd2zgKACsT8SM3YopYw_D1Y8f6kP";
